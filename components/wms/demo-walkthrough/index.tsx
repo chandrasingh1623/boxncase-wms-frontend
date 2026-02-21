@@ -24,25 +24,25 @@ const steps: DemoStep[] = [
   {
     title: "Your Warehouse at a Glance",
     description:
-      "The moment you log in, you see everything that matters. Open orders waiting to ship, inventory alerts, today's pick lists, and real-time stock levels — all in one view. No clicking through menus to find what's urgent.",
+      "The moment you log in, you see everything that matters. Open orders waiting to ship, inventory alerts, today\u2019s pick lists, and real-time stock levels \u2014 all in one view. No clicking through menus to find what\u2019s urgent.",
     screen: <StepDashboard />,
   },
   {
     title: "Import Your Full Catalog in Minutes",
     description:
-      "Drag and drop a CSV, connect your Shopify store, or add products manually. Every product gets full traceability — SKU, barcode, lot tracking, expiry dates, case pack sizes, cold chain requirements. Built for food, not generic widgets.",
+      "Drag and drop a CSV, connect your Shopify store, or add products manually. Every product gets full traceability \u2014 SKU, barcode, lot tracking, expiry dates, case pack sizes, cold chain requirements. Built for food, not generic widgets.",
     screen: <StepProducts />,
   },
   {
-    title: "Know Exactly What's Where",
+    title: "Know Exactly What\u2019s Where",
     description:
-      "Every item tracked to the bin level. See what's in Zone A, Aisle 2, Rack 3, Bin 01. Scan barcodes to look up any product instantly. Color-coded zones for dry, cold, and frozen storage. Real-time accuracy, zero guesswork.",
+      "Every item tracked to the bin level. See what\u2019s in Zone A, Aisle 2, Rack 3, Bin 01. Scan barcodes to look up any product instantly. Color-coded zones for dry, cold, and frozen storage. Real-time accuracy, zero guesswork.",
     screen: <StepInventory />,
   },
   {
     title: "Scan It In. Done.",
     description:
-      "When a shipment arrives, scan each item's barcode to receive it into the system. Automatically records lot numbers, manufacturing dates, and expiry dates. Assigns bin locations based on zone requirements. Cold chain items get flagged if temperature isn't logged.",
+      "When a shipment arrives, scan each item\u2019s barcode to receive it into the system. Automatically records lot numbers, manufacturing dates, and expiry dates. Assigns bin locations based on zone requirements. Cold chain items get flagged if temperature isn\u2019t logged.",
     screen: <StepReceiving />,
   },
   {
@@ -54,19 +54,19 @@ const steps: DemoStep[] = [
   {
     title: "Every Order, Every Channel, One View",
     description:
-      "Orders flow in from BoxNCase marketplace, your Shopify store, or manual entry. See status at a glance — pending, picking, packed, shipped. Priority flags ensure urgent orders get picked first. Tracking numbers sync back automatically.",
+      "Orders flow in from BoxNCase marketplace, your Shopify store, or manual entry. See status at a glance \u2014 pending, picking, packed, shipped. Priority flags ensure urgent orders get picked first. Tracking numbers sync back automatically.",
     screen: <StepOrders />,
   },
   {
     title: "Data That Drives Decisions",
     description:
-      "See your warehouse performance at a glance. Fulfillment speed, inventory accuracy, shrinkage rates, and order velocity. Know which products move fastest, which are sitting, and when to reorder — all without exporting to Excel.",
+      "See your warehouse performance at a glance. Fulfillment speed, inventory accuracy, shrinkage rates, and order velocity. Know which products move fastest, which are sitting, and when to reorder \u2014 all without exporting to Excel.",
     screen: <StepAnalytics />,
   },
   {
     title: "Ready to Transform Your Warehouse?",
     description:
-      "You've seen it. Now experience it. Set up takes less than 5 minutes — import your catalog, configure your zones, and start scanning. Free forever for BoxNCase brands.",
+      "You\u2019ve seen it. Now experience it. Set up takes less than 5 minutes \u2014 import your catalog, configure your zones, and start scanning. Free forever for BoxNCase brands.",
     screen: <StepGetStarted />,
   },
 ];
@@ -87,13 +87,16 @@ export function DemoWalkthrough({
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>
-      <DialogContent className="max-w-7xl w-[95vw] h-[90vh] p-0 overflow-hidden flex flex-col gap-0 [&>button]:hidden">
+      <DialogContent
+        showCloseButton={false}
+        className="!flex !flex-col !max-w-7xl !w-[95vw] !h-[90vh] !p-0 !gap-0 sm:!max-w-7xl overflow-hidden"
+      >
         {/* Top bar */}
         <div className="flex items-center justify-between px-4 md:px-6 py-3 border-b bg-white flex-shrink-0">
-          <div className="flex items-center gap-3">
-            <img src="/logo.png" alt="BoxNCase WMS" className="h-6" />
-            <span className="text-sm font-medium text-gray-500">
-              Product Tour — Step {currentStep + 1} of {steps.length}
+          <div className="flex items-center gap-3 min-w-0">
+            <img src="/logo.png" alt="BoxNCase WMS" className="h-6 flex-shrink-0" />
+            <span className="text-sm font-medium text-gray-500 truncate">
+              Product Tour \u2014 Step {currentStep + 1} of {steps.length}
             </span>
           </div>
           {/* Progress bar */}
@@ -109,7 +112,7 @@ export function DemoWalkthrough({
           </div>
           <button
             onClick={handleClose}
-            className="text-gray-400 hover:text-gray-600 transition-colors p-1"
+            className="text-gray-400 hover:text-gray-600 transition-colors p-1 flex-shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
@@ -118,7 +121,7 @@ export function DemoWalkthrough({
         {/* Content area */}
         <div className="flex-1 flex flex-col md:flex-row overflow-hidden min-h-0">
           {/* Left: Narration panel */}
-          <div className="w-full md:w-80 bg-gray-50 border-b md:border-b-0 md:border-r p-4 md:p-6 flex flex-col flex-shrink-0">
+          <div className="w-full md:w-80 bg-gray-50 border-b md:border-b-0 md:border-r p-4 md:p-6 flex flex-col flex-shrink-0 md:max-h-full">
             <div className="flex-1 overflow-y-auto">
               <div className="text-xs font-semibold text-[#004aad] uppercase tracking-wider mb-2">
                 Step {currentStep + 1}
@@ -132,7 +135,7 @@ export function DemoWalkthrough({
             </div>
 
             {/* Navigation */}
-            <div className="flex gap-2 mt-4 md:mt-6 pt-4 border-t">
+            <div className="flex gap-2 mt-4 md:mt-6 pt-4 border-t flex-shrink-0">
               <button
                 onClick={() => setCurrentStep(Math.max(0, currentStep - 1))}
                 disabled={currentStep === 0}
@@ -169,7 +172,7 @@ export function DemoWalkthrough({
               </a>
             </div>
             {/* Desktop screen */}
-            <div className="hidden md:block w-full max-w-5xl mx-auto">
+            <div className="hidden md:block w-full mx-auto">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentStep}

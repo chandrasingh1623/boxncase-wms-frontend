@@ -25,7 +25,7 @@ const expiringItems = [
 
 export function StepAnalytics() {
   return (
-    <div className="flex h-full bg-gray-50">
+    <div className="flex min-h-[500px] bg-gray-50 overflow-hidden">
       <MockSidebar activeItem="Analytics" />
       <div className="flex-1 overflow-auto">
         {/* Header */}

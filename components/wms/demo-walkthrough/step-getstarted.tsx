@@ -7,7 +7,7 @@ const checklist = [
 
 export function StepGetStarted() {
   return (
-    <div className="flex items-center justify-center h-full bg-gray-50 p-6">
+    <div className="flex items-center justify-center min-h-[500px] bg-gray-50 p-6">
       <div className="text-center max-w-md w-full">
         <div className="text-6xl mb-6">🎉</div>
         <h1 className="text-2xl font-bold text-gray-900 mb-6">Your warehouse is ready.</h1>

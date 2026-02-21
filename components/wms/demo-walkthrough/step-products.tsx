@@ -11,7 +11,7 @@ function isExpiringSoon(expiry: string): boolean {
 
 export function StepProducts() {
   return (
-    <div className="flex h-full bg-gray-50 rounded-xl overflow-hidden border border-gray-200">
+    <div className="flex min-h-[500px] bg-gray-50 overflow-hidden">
       <MockSidebar activeItem="Products" />
 
       <div className="flex-1 overflow-auto">

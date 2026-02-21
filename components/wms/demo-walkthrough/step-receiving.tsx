@@ -58,7 +58,7 @@ const progressPct = Math.round((totalReceived / totalExpected) * 100);
 
 export function StepReceiving() {
   return (
-    <div className="flex h-full bg-gray-50 rounded-xl overflow-hidden border border-gray-200">
+    <div className="flex min-h-[500px] bg-gray-50 overflow-hidden">
       <MockSidebar activeItem="Receiving" />
 
       <div className="flex-1 overflow-auto">
