@@ -39,15 +39,13 @@ export function WmsNavbar() {
         <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
             {/* Logo */}
-            <Link href="/" className="flex items-center gap-2">
+            <Link href="/" className="flex items-center">
               <img
                 src="/logo.png"
                 alt="BoxNCase WMS"
                 className="h-8 md:h-10 w-auto"
+                style={{ mixBlendMode: "multiply" }}
               />
-              <span className={`font-bold text-xl ${scrolled ? "text-[var(--wms-text)]" : "text-white"}`}>
-                BoxNCase <span className={scrolled ? "text-[var(--wms-blue)]" : "text-[var(--wms-gold)]"}>WMS</span>
-              </span>
             </Link>
 
             {/* Desktop Nav */}
@@ -56,11 +54,7 @@ export function WmsNavbar() {
                 <Link
                   key={link.name}
                   href={link.href}
-                  className={`text-sm font-medium transition-colors ${
-                    scrolled
-                      ? "text-[var(--wms-text-muted)] hover:text-[var(--wms-blue)]"
-                      : "text-white/80 hover:text-white"
-                  }`}
+                  className="text-sm font-medium text-[var(--wms-text-muted)] hover:text-[var(--wms-blue)] transition-colors"
                 >
                   {link.name}
                 </Link>
@@ -71,11 +65,7 @@ export function WmsNavbar() {
             <div className="hidden md:flex items-center gap-4">
               <Link
                 href="/login"
-                className={`text-sm font-medium transition-colors ${
-                  scrolled
-                    ? "text-[var(--wms-text-muted)] hover:text-[var(--wms-text)]"
-                    : "text-white/80 hover:text-white"
-                }`}
+                className="text-sm font-medium text-[var(--wms-text-muted)] hover:text-[var(--wms-text)] transition-colors"
               >
                 Log In
               </Link>
@@ -90,7 +80,7 @@ export function WmsNavbar() {
             {/* Mobile Menu Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className={`md:hidden p-2 ${scrolled ? "text-[var(--wms-text)]" : "text-white"}`}
+              className="md:hidden p-2 text-[var(--wms-text)]"
             >
               {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>

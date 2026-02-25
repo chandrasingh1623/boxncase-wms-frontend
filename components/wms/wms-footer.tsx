@@ -30,11 +30,8 @@ export function WmsFooter() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12">
           {/* Brand */}
           <div className="col-span-2 md:col-span-1">
-            <Link href="/" className="flex items-center gap-2 mb-4">
+            <Link href="/" className="inline-block mb-4">
               <img src="/logo.png" alt="BoxNCase WMS" className="h-8 w-auto brightness-0 invert" />
-              <span className="font-bold text-lg">
-                BoxNCase <span className="text-[var(--wms-gold)]">WMS</span>
-              </span>
             </Link>
             <p className="text-white/50 text-sm leading-relaxed mb-4">
               Free warehouse management for specialty food brands.

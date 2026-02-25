@@ -12,29 +12,28 @@ export function WmsHero() {
 
   return (
     <>
-      <section id="demo" className="relative min-h-screen pt-32 pb-20 overflow-hidden">
-        {/* Dark gradient background */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#001a3d] via-[#004aad] to-white" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-10%,rgba(201,162,39,0.08),transparent)]" />
+      <section id="demo" className="relative min-h-screen pt-32 pb-20 overflow-hidden bg-white">
+        {/* Subtle radial accent */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-10%,rgba(0,74,173,0.06),transparent)]" />
 
         {/* Subtle dot pattern */}
         <div
-          className="absolute inset-0 opacity-[0.05]"
+          className="absolute inset-0 opacity-[0.03]"
           style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Ccircle cx='1' cy='1' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
+            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23004aad' fill-opacity='1'%3E%3Ccircle cx='1' cy='1' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
           }}
         />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            {/* Headline with word-by-word animation */}
+            {/* Headline */}
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="mt-4 text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-tight text-balance font-[var(--font-heading)]"
+              className="mt-4 text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-[#004aad] leading-tight text-balance"
             >
-              <span className="text-[#c9a227]">Free</span> Warehouse Management{" "}
+              Free Warehouse Management{" "}
               <br className="hidden sm:block" />
               for Specialty Food Brands
             </motion.h1>
@@ -44,7 +43,7 @@ export function WmsHero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.25 }}
-              className="mt-6 text-lg md:text-xl text-white/70 max-w-2xl mx-auto text-pretty"
+              className="mt-6 text-lg md:text-xl text-[var(--wms-text-muted)] max-w-2xl mx-auto text-pretty"
             >
               Track inventory, manage pick lists, monitor cold chain, and sync
               with BoxNCase marketplace — all from one dashboard.
@@ -60,7 +59,7 @@ export function WmsHero() {
               <Button
                 asChild
                 size="lg"
-                className="relative bg-[var(--wms-blue)] hover:bg-[#003580] text-white font-semibold px-8 py-6 text-lg group overflow-hidden rounded-lg shadow-lg shadow-blue-900/30"
+                className="relative bg-[#004aad] hover:bg-[#003580] text-white font-semibold px-8 py-6 text-lg group overflow-hidden rounded-lg shadow-lg shadow-blue-900/20"
               >
                 <Link href="/signup">
                   <span className="relative z-10 flex items-center gap-2">
@@ -73,7 +72,7 @@ export function WmsHero() {
                 variant="outline"
                 size="lg"
                 onClick={() => setDemoOpen(true)}
-                className="border-white/30 text-white hover:bg-white/10 hover:text-white font-semibold px-8 py-6 text-lg bg-transparent"
+                className="border-[#004aad]/30 text-[#004aad] hover:bg-[#004aad]/5 font-semibold px-8 py-6 text-lg"
               >
                 <Play className="w-4 h-4 mr-2" />
                 Watch Demo
@@ -87,7 +86,7 @@ export function WmsHero() {
               transition={{ duration: 0.5, delay: 0.5 }}
               className="flex items-center gap-2 justify-center mt-6"
             >
-              <span className="text-sm text-white/40">Powered by</span>
+              <span className="text-sm text-gray-400">Powered by</span>
               <img
                 src="/powered-by-icon.png"
                 alt="BoxNCase"
@@ -121,7 +120,6 @@ export function WmsHero() {
                   {/* Dashboard Screenshot */}
                   <div className="bg-white rounded-b-xl shadow-2xl overflow-hidden border border-gray-200">
                     <div className="aspect-[16/9] bg-gradient-to-br from-[#f8fafc] to-white p-4 md:p-6">
-                      {/* Mock Dashboard UI */}
                       <div className="h-full grid grid-cols-12 gap-3 md:gap-4">
                         {/* Sidebar */}
                         <div className="col-span-2 bg-white rounded-lg shadow-sm border p-3 space-y-2.5 hidden sm:block">
@@ -137,7 +135,6 @@ export function WmsHero() {
 
                         {/* Main Content */}
                         <div className="col-span-12 sm:col-span-10 space-y-3 md:space-y-4">
-                          {/* Top Stats */}
                           <div className="grid grid-cols-4 gap-2 md:gap-4">
                             {[
                               { label: "Orders Today", value: "127", color: "text-[var(--wms-blue)]" },
@@ -154,7 +151,6 @@ export function WmsHero() {
                             ))}
                           </div>
 
-                          {/* Table Area */}
                           <div className="bg-white rounded-lg shadow-sm border flex-1 p-3 md:p-4">
                             <div className="flex items-center justify-between mb-3">
                               <div className="w-28 h-5 bg-gray-100 rounded" />

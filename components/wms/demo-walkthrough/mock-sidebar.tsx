@@ -35,10 +35,7 @@ export function MockSidebar({ activeItem }: { activeItem: string }) {
   return (
     <div className="w-48 bg-[#0a1628] text-white flex-shrink-0 hidden md:flex flex-col">
       <div className="p-4 border-b border-white/10">
-        <div className="flex items-center gap-2">
-          <img src="/logo.png" alt="BoxNCase" className="h-6 w-auto brightness-0 invert" />
-          <span className="font-semibold text-sm">BoxNCase WMS</span>
-        </div>
+        <img src="/logo.png" alt="BoxNCase" className="h-5 w-auto brightness-0 invert" />
       </div>
       <nav className="flex-1 p-2 space-y-0.5">
         {items.map((item) => {
