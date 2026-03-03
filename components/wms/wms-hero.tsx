@@ -4,8 +4,11 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Play, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { FlipWords } from "./flip-words";
 import { DemoWalkthrough } from "./demo-walkthrough";
 import Link from "next/link";
+
+const rotatingWords = ["specialty brands", "food brands", "CPG companies", "wholesale vendors"];
 
 export function WmsHero() {
   const [demoOpen, setDemoOpen] = useState(false);
@@ -31,11 +34,11 @@ export function WmsHero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="mt-4 text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-[#004aad] leading-tight text-balance"
+              className="mt-4 text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-[#004aad] leading-tight"
             >
-              Free Warehouse Management{" "}
+              Warehouse Management{" "}
               <br className="hidden sm:block" />
-              for Specialty Food Brands
+              for <FlipWords words={rotatingWords} />
             </motion.h1>
 
             {/* Subtitle */}
