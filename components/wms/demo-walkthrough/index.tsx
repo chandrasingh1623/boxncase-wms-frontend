@@ -220,7 +220,7 @@ export function DemoWalkthrough({
         {/* Top bar */}
         <div className="flex items-center justify-between px-4 md:px-6 py-3 border-b bg-white flex-shrink-0">
           <div className="flex items-center gap-3 min-w-0">
-            <img src="/logo.png" alt="BoxNCase WMS" className="h-6" style={{ mixBlendMode: "multiply" }} />
+            <img src="/logo.png" alt="BoxNCase WMS" className="h-6" />
             <span className="text-sm font-medium text-gray-500 truncate">
               Product Tour
             </span>

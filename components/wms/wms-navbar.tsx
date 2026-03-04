@@ -44,7 +44,6 @@ export function WmsNavbar() {
                 src="/logo.png"
                 alt="BoxNCase WMS"
                 className="h-8 md:h-10 w-auto"
-                style={{ mixBlendMode: "multiply" }}
               />
             </Link>
 
