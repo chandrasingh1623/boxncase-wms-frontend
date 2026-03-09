@@ -23,10 +23,43 @@ const zones = [
   { label: "FROZEN ZONE", color: "bg-purple-100 text-purple-800", items: frozenItems },
 ];
 
-const pickedCount = 1;
 const totalCount = 8;
 
-export function StepPicklists() {
+function CheckIcon() {
+  return (
+    <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" strokeWidth={3}>
+      <path d="M5 13l4 4L19 7" />
+    </svg>
+  );
+}
+
+function CheckedBox() {
+  return (
+    <div className="w-5 h-5 rounded bg-green-500 flex items-center justify-center">
+      <CheckIcon />
+    </div>
+  );
+}
+
+function UncheckedBox() {
+  return <div className="w-5 h-5 rounded border-2 border-gray-300" />;
+}
+
+function isItemChecked(
+  zoneName: string,
+  itemName: string,
+  baseChecked: boolean,
+  phase: number
+): boolean {
+  if (baseChecked) return true;
+  if (phase >= 1 && zoneName === "DRY ZONE" && itemName === "Callebaut 70% Dark 5kg") return true;
+  if (phase >= 2 && zoneName === "DRY ZONE" && itemName === "Manuka Honey 500g") return true;
+  return false;
+}
+
+export function StepPicklists({ phase = 0 }: { phase?: number }) {
+  const pickedCount = phase >= 3 ? 3 : 1;
+
   return (
     <div className="flex min-h-[500px] bg-gray-50 overflow-hidden">
       <MockSidebar activeItem="Orders" />
@@ -36,7 +69,7 @@ export function StepPicklists() {
           <div className="flex items-start justify-between">
             <div>
               <h1 className="text-2xl font-bold text-gray-900">Pick List #PL-0047</h1>
-              <p className="text-sm text-gray-500 mt-0.5">5 orders · 23 items</p>
+              <p className="text-sm text-gray-500 mt-0.5">5 orders - 23 items</p>
               <p className="text-sm text-gray-500">Assigned to: Maria L.</p>
             </div>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-green-50 text-green-700 border border-green-200">
@@ -49,7 +82,7 @@ export function StepPicklists() {
             <svg className="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A2 2 0 013 15.382V5.618a2 2 0 011.106-1.789L9 1m0 19l6-3m-6 3V1m6 16l4.553 2.276A2 2 0 0021 17.382V7.618a2 2 0 00-.894-1.789L15 3m0 14V3m0 0L9 1" />
             </svg>
-            Route: DRY → COLD → FROZEN (optimized)
+            Route: DRY then COLD then FROZEN (optimized)
           </div>
         </div>
 
@@ -73,24 +106,29 @@ export function StepPicklists() {
                 <span>Orders</span>
               </div>
               {/* Items */}
-              {zone.items.map((item, idx) => (
-                <div
-                  key={idx}
-                  className={`grid grid-cols-[40px_1fr_80px_70px_120px] gap-2 px-4 py-3 border-b last:border-b-0 items-center text-sm ${
-                    item.checked ? "bg-green-50/50" : ""
-                  }`}
-                >
-                  <span className="text-lg">{item.checked ? "✅" : "☐"}</span>
-                  <span className={`font-medium ${item.checked ? "text-gray-400 line-through" : "text-gray-900"}`}>
-                    {item.name}
-                  </span>
-                  <span className="text-gray-500 font-mono text-xs bg-gray-100 px-1.5 py-0.5 rounded w-fit">
-                    {item.bin}
-                  </span>
-                  <span className="text-gray-700 font-medium">{item.qty}</span>
-                  <span className="text-gray-400 text-xs">{item.orders}</span>
-                </div>
-              ))}
+              {zone.items.map((item, idx) => {
+                const checked = isItemChecked(zone.label, item.name, item.checked, phase);
+                return (
+                  <div
+                    key={idx}
+                    className={`grid grid-cols-[40px_1fr_80px_70px_120px] gap-2 px-4 py-3 border-b last:border-b-0 items-center text-sm ${
+                      checked ? "bg-green-50/50" : ""
+                    }`}
+                  >
+                    <span className="flex items-center">
+                      {checked ? <CheckedBox /> : <UncheckedBox />}
+                    </span>
+                    <span className={`font-medium ${checked ? "text-gray-400 line-through" : "text-gray-900"}`}>
+                      {item.name}
+                    </span>
+                    <span className="text-gray-500 font-mono text-xs bg-gray-100 px-1.5 py-0.5 rounded w-fit">
+                      {item.bin}
+                    </span>
+                    <span className="text-gray-700 font-medium">{item.qty}</span>
+                    <span className="text-gray-400 text-xs">{item.orders}</span>
+                  </div>
+                );
+              })}
             </div>
           ))}
 

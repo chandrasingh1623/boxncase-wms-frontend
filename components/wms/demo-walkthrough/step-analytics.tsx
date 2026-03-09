@@ -1,10 +1,10 @@
 import { MockSidebar } from "./mock-sidebar";
 
 const kpis = [
-  { value: "4.2 hrs", label: "Avg Pick to Ship", change: "↓12%", positive: true },
-  { value: "99.2%", label: "Accuracy Rate", change: "↑2%", positive: true },
-  { value: "0.3%", label: "Shrinkage Rate", change: "↓0.1%", positive: true },
-  { value: "147", label: "Orders/Week", change: "↑18%", positive: true },
+  { value: "4.2 hrs", label: "Avg Pick to Ship", change: "down 12%", positive: true },
+  { value: "99.2%", label: "Accuracy Rate", change: "up 2%", positive: true },
+  { value: "0.3%", label: "Shrinkage Rate", change: "down 0.1%", positive: true },
+  { value: "147", label: "Orders/Week", change: "up 18%", positive: true },
 ];
 
 const barHeights = [65, 48, 72, 55, 80, 60, 45, 90, 75, 58, 82, 68, 50, 78, 85, 62, 70, 88, 54, 76];
@@ -23,7 +23,10 @@ const expiringItems = [
   { name: "Mozzarella", date: "Apr 1" },
 ];
 
-export function StepAnalytics() {
+// The tallest bar is index 7 (height 90)
+const tallestBarIndex = 7;
+
+export function StepAnalytics({ phase = 0 }: { phase?: number }) {
   return (
     <div className="flex min-h-[500px] bg-gray-50 overflow-hidden">
       <MockSidebar activeItem="Analytics" />
@@ -44,8 +47,13 @@ export function StepAnalytics() {
         <div className="p-4 md:p-6 space-y-4">
           {/* KPI Cards */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            {kpis.map((kpi) => (
-              <div key={kpi.label} className="bg-white rounded-lg border shadow-sm p-4 md:p-6">
+            {kpis.map((kpi, idx) => (
+              <div
+                key={kpi.label}
+                className={`bg-white rounded-lg border shadow-sm p-4 md:p-6 ${
+                  phase >= 1 && idx === 0 ? "ring-2 ring-blue-500" : ""
+                }`}
+              >
                 <p className="text-2xl font-bold text-gray-900">{kpi.value}</p>
                 <p className="text-sm text-gray-500 mt-0.5">{kpi.label}</p>
                 <span className="inline-flex items-center gap-1 mt-2 text-xs font-medium text-green-600 bg-green-50 px-2 py-0.5 rounded-full">
@@ -60,12 +68,24 @@ export function StepAnalytics() {
             <h2 className="text-sm font-semibold text-gray-900 mb-4">Orders Shipped (30 days)</h2>
             <div className="flex items-end gap-1.5 h-32">
               {barHeights.map((h, i) => (
-                <div
-                  key={i}
-                  className="flex-1 bg-[#004aad]/80 hover:bg-[#004aad] rounded-t transition-colors cursor-default"
-                  style={{ height: `${h}%` }}
-                  title={`Day ${i + 1}`}
-                />
+                <div key={i} className="flex-1 relative flex flex-col items-center">
+                  {/* Tooltip for tallest bar */}
+                  {phase >= 2 && i === tallestBarIndex && (
+                    <div className="absolute -top-10 left-1/2 -translate-x-1/2 whitespace-nowrap bg-gray-900 text-white text-xs px-2.5 py-1.5 rounded-md shadow-lg z-10">
+                      Mar 15: 24 orders shipped
+                      <div className="absolute top-full left-1/2 -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-l-transparent border-r-transparent border-t-gray-900" />
+                    </div>
+                  )}
+                  <div
+                    className={`w-full rounded-t transition-colors cursor-default ${
+                      phase >= 2 && i === tallestBarIndex
+                        ? "bg-[#004aad]"
+                        : "bg-[#004aad]/80 hover:bg-[#004aad]"
+                    }`}
+                    style={{ height: `${h}%` }}
+                    title={`Day ${i + 1}`}
+                  />
+                </div>
               ))}
             </div>
             <div className="flex justify-between mt-2 text-xs text-gray-400">

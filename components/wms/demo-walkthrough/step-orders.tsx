@@ -10,12 +10,16 @@ const tabs = [
 ];
 
 function PriorityDot({ priority }: { priority: string }) {
-  if (priority === "high") return <span className="text-sm" title="Urgent">🔴</span>;
-  if (priority === "medium") return <span className="text-sm" title="Today">🟡</span>;
-  return <span className="w-4" />;
+  if (priority === "high")
+    return <div className="w-3 h-3 rounded-full bg-red-500" title="Urgent" />;
+  if (priority === "medium")
+    return <div className="w-3 h-3 rounded-full bg-yellow-400" title="Today" />;
+  return <div className="w-3" />;
 }
 
-export function StepOrders() {
+export function StepOrders({ phase = 0 }: { phase?: number }) {
+  const activeTab = phase >= 1 ? "Pending" : "All";
+
   return (
     <div className="flex min-h-[500px] bg-gray-50 overflow-hidden">
       <MockSidebar activeItem="Orders" />
@@ -46,7 +50,7 @@ export function StepOrders() {
               <button
                 key={tab.label}
                 className={`px-3 py-2 text-sm font-medium border-b-2 transition-colors ${
-                  tab.label === "All"
+                  tab.label === activeTab
                     ? "border-[#004aad] text-[#004aad]"
                     : "border-transparent text-gray-500 hover:text-gray-700"
                 }`}
@@ -75,32 +79,41 @@ export function StepOrders() {
               <span>Status</span>
             </div>
             {/* Rows */}
-            {orders.map((order) => (
-              <div
-                key={order.id}
-                className="grid grid-cols-[32px_100px_1fr_60px_80px_90px] gap-3 px-4 py-3 border-b last:border-b-0 items-center hover:bg-gray-50/50 transition-colors"
-              >
-                <PriorityDot priority={order.priority} />
-                <span className="text-sm font-mono font-medium text-gray-900">{order.id}</span>
-                <span className="text-sm text-gray-700">{order.customer}</span>
-                <span className="text-sm text-gray-500">{order.items}</span>
-                <span>
-                  <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${sourceBadgeColors[order.source]}`}>
-                    {order.source}
+            {orders.map((order) => {
+              const isHighlighted = phase >= 2 && order.id === "#BNC-4821";
+              return (
+                <div
+                  key={order.id}
+                  className={`grid grid-cols-[32px_100px_1fr_60px_80px_90px] gap-3 px-4 py-3 border-b last:border-b-0 items-center transition-colors ${
+                    isHighlighted ? "bg-blue-50" : "hover:bg-gray-50/50"
+                  }`}
+                >
+                  <PriorityDot priority={order.priority} />
+                  <span className="text-sm font-mono font-medium text-gray-900">{order.id}</span>
+                  <span className="text-sm text-gray-700">{order.customer}</span>
+                  <span className="text-sm text-gray-500">{order.items}</span>
+                  <span>
+                    <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${sourceBadgeColors[order.source]}`}>
+                      {order.source}
+                    </span>
                   </span>
-                </span>
-                <span>
-                  <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${statusBadgeColors[order.status]}`}>
-                    {order.status}
+                  <span>
+                    <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${statusBadgeColors[order.status]}`}>
+                      {order.status}
+                    </span>
                   </span>
-                </span>
-              </div>
-            ))}
+                </div>
+              );
+            })}
           </div>
 
           {/* Bottom action */}
           <div className="mt-4 flex justify-end">
-            <button className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-white bg-[#004aad] rounded-lg hover:bg-[#003d91] transition-colors">
+            <button
+              className={`inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-white bg-[#004aad] rounded-lg hover:bg-[#003d91] transition-colors ${
+                phase >= 3 ? "ring-2 ring-blue-400 ring-offset-2" : ""
+              }`}
+            >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
               </svg>

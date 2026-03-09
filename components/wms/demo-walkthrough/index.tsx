@@ -14,158 +14,138 @@ import { StepOrders } from "./step-orders";
 import { StepAnalytics } from "./step-analytics";
 import { StepGetStarted } from "./step-getstarted";
 
+interface PhaseConfig {
+  cursorX: string;
+  cursorY: string;
+  duration: number; // ms to stay on this phase before advancing
+}
+
 interface DemoStep {
   title: string;
   description: string;
-  screen: React.ReactNode;
-  duration: number; // ms to show this step
-  cursorPath: { x: string; y: string; delay: number }[]; // cursor animation waypoints
+  phases: PhaseConfig[];
 }
 
-const steps: DemoStep[] = [
+const stepConfigs: DemoStep[] = [
   {
     title: "Your Warehouse at a Glance",
     description:
-      "The moment you log in, you see everything that matters. Open orders, inventory alerts, today\u2019s picks, and real-time stock \u2014 all in one view.",
-    screen: <StepDashboard />,
-    duration: 5500,
-    cursorPath: [
-      { x: "15%", y: "15%", delay: 0 },
-      { x: "35%", y: "12%", delay: 0.8 },
-      { x: "65%", y: "12%", delay: 1.6 },
-      { x: "50%", y: "40%", delay: 2.4 },
-      { x: "35%", y: "65%", delay: 3.4 },
-      { x: "70%", y: "70%", delay: 4.2 },
+      "Open orders, inventory alerts, today\u2019s picks, and real-time stock levels \u2014 all in one view.",
+    phases: [
+      { cursorX: "45%", cursorY: "15%", duration: 1800 },
+      { cursorX: "50%", cursorY: "42%", duration: 2000 },
+      { cursorX: "65%", cursorY: "55%", duration: 2500 },
     ],
   },
   {
     title: "Import Your Full Catalog",
     description:
-      "Every product gets full traceability \u2014 SKU, barcode, lot tracking, expiry dates, case pack sizes, cold chain requirements. Built for food.",
-    screen: <StepProducts />,
-    duration: 5000,
-    cursorPath: [
-      { x: "75%", y: "8%", delay: 0 },
-      { x: "40%", y: "18%", delay: 0.8 },
-      { x: "50%", y: "35%", delay: 1.6 },
-      { x: "50%", y: "48%", delay: 2.4 },
-      { x: "50%", y: "60%", delay: 3.2 },
-      { x: "50%", y: "75%", delay: 4.0 },
+      "Every product with full traceability \u2014 SKU, barcode, lot tracking, expiry, cold chain. Built for food.",
+    phases: [
+      { cursorX: "45%", cursorY: "20%", duration: 1500 },
+      { cursorX: "45%", cursorY: "20%", duration: 1800 },
+      { cursorX: "50%", cursorY: "40%", duration: 1800 },
+      { cursorX: "50%", cursorY: "38%", duration: 2200 },
     ],
   },
   {
     title: "Know Exactly What\u2019s Where",
     description:
-      "Every item tracked to the bin level. Color-coded zones for dry, cold, and frozen. Scan barcodes to look up any product instantly.",
-    screen: <StepInventory />,
-    duration: 5500,
-    cursorPath: [
-      { x: "30%", y: "25%", delay: 0 },
-      { x: "30%", y: "45%", delay: 1.0 },
-      { x: "60%", y: "30%", delay: 2.0 },
-      { x: "85%", y: "40%", delay: 3.0 },
-      { x: "55%", y: "82%", delay: 4.0 },
+      "Every item tracked to the bin level. Color-coded zones for dry, cold, and frozen. Scan to look up any product.",
+    phases: [
+      { cursorX: "50%", cursorY: "30%", duration: 1800 },
+      { cursorX: "52%", cursorY: "38%", duration: 2000 },
+      { cursorX: "52%", cursorY: "75%", duration: 2500 },
     ],
   },
   {
     title: "Scan It In. Done.",
     description:
-      "Scan barcodes to receive shipments. Automatically records lot numbers, expiry dates, and assigns bin locations. Cold chain items get flagged.",
-    screen: <StepReceiving />,
-    duration: 5000,
-    cursorPath: [
-      { x: "50%", y: "18%", delay: 0 },
-      { x: "40%", y: "35%", delay: 1.0 },
-      { x: "40%", y: "48%", delay: 2.0 },
-      { x: "40%", y: "62%", delay: 3.0 },
-      { x: "70%", y: "88%", delay: 4.0 },
+      "Scan barcodes to receive. Lot numbers, expiry dates, and bin locations assigned automatically.",
+    phases: [
+      { cursorX: "50%", cursorY: "18%", duration: 1500 },
+      { cursorX: "50%", cursorY: "18%", duration: 1800 },
+      { cursorX: "50%", cursorY: "60%", duration: 2000 },
+      { cursorX: "50%", cursorY: "60%", duration: 2000 },
     ],
   },
   {
     title: "Smart Pick Routes",
     description:
-      "Optimized pick lists group items by zone and route your team in the most efficient path. Batch multiple orders into one pick run.",
-    screen: <StepPicklists />,
-    duration: 5000,
-    cursorPath: [
-      { x: "45%", y: "18%", delay: 0 },
-      { x: "45%", y: "32%", delay: 1.0 },
-      { x: "45%", y: "48%", delay: 2.0 },
-      { x: "45%", y: "62%", delay: 3.0 },
-      { x: "45%", y: "78%", delay: 4.0 },
+      "Optimized pick lists group items by zone. Batch multiple orders into one pick run.",
+    phases: [
+      { cursorX: "38%", cursorY: "40%", duration: 1500 },
+      { cursorX: "38%", cursorY: "40%", duration: 1800 },
+      { cursorX: "38%", cursorY: "48%", duration: 1800 },
+      { cursorX: "45%", cursorY: "85%", duration: 2000 },
     ],
   },
   {
     title: "Every Order, One View",
     description:
-      "Orders flow in from BoxNCase, Shopify, or manual entry. Priority flags ensure urgent orders get picked first. Tracking syncs automatically.",
-    screen: <StepOrders />,
-    duration: 5000,
-    cursorPath: [
-      { x: "25%", y: "15%", delay: 0 },
-      { x: "45%", y: "15%", delay: 0.8 },
-      { x: "50%", y: "35%", delay: 1.8 },
-      { x: "50%", y: "50%", delay: 2.8 },
-      { x: "50%", y: "65%", delay: 3.6 },
-      { x: "40%", y: "85%", delay: 4.2 },
+      "Orders from BoxNCase, Shopify, or manual entry. Priority flags, status tracking, automatic sync.",
+    phases: [
+      { cursorX: "35%", cursorY: "18%", duration: 1500 },
+      { cursorX: "35%", cursorY: "18%", duration: 1800 },
+      { cursorX: "50%", cursorY: "38%", duration: 1800 },
+      { cursorX: "60%", cursorY: "82%", duration: 2200 },
     ],
   },
   {
     title: "Data That Drives Decisions",
     description:
-      "Fulfillment speed, accuracy, shrinkage, velocity. Know which products move fastest, which are sitting, and when to reorder.",
-    screen: <StepAnalytics />,
-    duration: 5500,
-    cursorPath: [
-      { x: "35%", y: "12%", delay: 0 },
-      { x: "60%", y: "12%", delay: 1.0 },
-      { x: "50%", y: "45%", delay: 2.0 },
-      { x: "35%", y: "72%", delay: 3.2 },
-      { x: "70%", y: "72%", delay: 4.2 },
+      "Fulfillment speed, accuracy, shrinkage, velocity. Know what moves and when to reorder.",
+    phases: [
+      { cursorX: "35%", cursorY: "18%", duration: 1800 },
+      { cursorX: "35%", cursorY: "18%", duration: 2000 },
+      { cursorX: "60%", cursorY: "48%", duration: 2500 },
     ],
   },
   {
     title: "Ready to Transform Your Warehouse?",
     description:
-      "Set up takes less than 5 minutes \u2014 import your catalog, configure your zones, and start scanning. Free forever for BoxNCase brands.",
-    screen: <StepGetStarted />,
-    duration: 6000,
-    cursorPath: [
-      { x: "50%", y: "35%", delay: 0 },
-      { x: "50%", y: "48%", delay: 1.5 },
-      { x: "50%", y: "62%", delay: 3.0 },
-      { x: "50%", y: "75%", delay: 4.5 },
+      "Set up in under 5 minutes \u2014 import catalog, configure zones, start scanning.",
+    phases: [
+      { cursorX: "50%", cursorY: "40%", duration: 2000 },
+      { cursorX: "50%", cursorY: "52%", duration: 2000 },
+      { cursorX: "50%", cursorY: "65%", duration: 2500 },
     ],
   },
 ];
 
-function AnimatedCursor({ path, stepKey }: { path: { x: string; y: string; delay: number }[]; stepKey: number }) {
+function StepScreen({ stepIndex, phase }: { stepIndex: number; phase: number }) {
+  switch (stepIndex) {
+    case 0: return <StepDashboard phase={phase} />;
+    case 1: return <StepProducts phase={phase} />;
+    case 2: return <StepInventory phase={phase} />;
+    case 3: return <StepReceiving phase={phase} />;
+    case 4: return <StepPicklists phase={phase} />;
+    case 5: return <StepOrders phase={phase} />;
+    case 6: return <StepAnalytics phase={phase} />;
+    case 7: return <StepGetStarted phase={phase} />;
+    default: return null;
+  }
+}
+
+function AnimatedCursor({ x, y, clicking }: { x: string; y: string; clicking: boolean }) {
   return (
     <motion.div
-      key={stepKey}
       className="absolute z-30 pointer-events-none"
-      initial={{ left: path[0]?.x || "50%", top: path[0]?.y || "50%", opacity: 0 }}
-      animate={{
-        left: path.map((p) => p.x),
-        top: path.map((p) => p.y),
-        opacity: [0, 1, 1, 1, 1, 1, 1],
-      }}
-      transition={{
-        duration: path.length * 0.9,
-        times: path.map((p, i) => p.delay / (path[path.length - 1].delay || 1)),
-        ease: "easeInOut",
-      }}
+      animate={{ left: x, top: y }}
+      transition={{ duration: 0.6, ease: "easeInOut" }}
     >
-      {/* Cursor */}
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="drop-shadow-md">
         <path d="M5 3l14 8-6 2-4 6-4-16z" fill="#1e293b" stroke="white" strokeWidth="1.5" />
       </svg>
-      {/* Click ripple */}
-      <motion.div
-        className="absolute -top-2 -left-2 w-6 h-6 rounded-full border-2 border-[#004aad]"
-        animate={{ scale: [0, 1.5, 0], opacity: [0.8, 0, 0] }}
-        transition={{ duration: 1.2, repeat: Infinity, repeatDelay: 1.5 }}
-      />
+      {clicking && (
+        <motion.div
+          className="absolute -top-2 -left-2 w-6 h-6 rounded-full border-2 border-[#004aad]"
+          initial={{ scale: 0, opacity: 0.8 }}
+          animate={{ scale: 1.8, opacity: 0 }}
+          transition={{ duration: 0.5 }}
+          key={`${x}-${y}`}
+        />
+      )}
     </motion.div>
   );
 }
@@ -178,38 +158,56 @@ export function DemoWalkthrough({
   onClose: () => void;
 }) {
   const [currentStep, setCurrentStep] = useState(0);
+  const [currentPhase, setCurrentPhase] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
+  const [clicking, setClicking] = useState(false);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
+
+  const config = stepConfigs[currentStep];
+  const phaseConfig = config.phases[currentPhase] || config.phases[config.phases.length - 1];
 
   const handleClose = useCallback(() => {
     setCurrentStep(0);
+    setCurrentPhase(0);
     setIsPlaying(true);
     if (timerRef.current) clearTimeout(timerRef.current);
     onClose();
   }, [onClose]);
 
-  // Auto-advance
+  // Auto-advance phases and steps
   useEffect(() => {
     if (!open || !isPlaying) return;
 
     timerRef.current = setTimeout(() => {
-      setCurrentStep((prev) => {
-        if (prev < steps.length - 1) return prev + 1;
-        // Loop back to start
-        return 0;
-      });
-    }, steps[currentStep].duration);
+      const maxPhase = config.phases.length - 1;
+      if (currentPhase < maxPhase) {
+        // Show click ripple
+        setClicking(true);
+        setTimeout(() => setClicking(false), 500);
+        setCurrentPhase((p) => p + 1);
+      } else {
+        // Advance to next step
+        const nextStep = currentStep < stepConfigs.length - 1 ? currentStep + 1 : 0;
+        setCurrentStep(nextStep);
+        setCurrentPhase(0);
+      }
+    }, phaseConfig.duration);
 
     return () => {
       if (timerRef.current) clearTimeout(timerRef.current);
     };
-  }, [open, isPlaying, currentStep]);
+  }, [open, isPlaying, currentStep, currentPhase, config, phaseConfig]);
 
   const goToStep = (step: number) => {
-    setCurrentStep(step);
-    // Reset timer by toggling play
     if (timerRef.current) clearTimeout(timerRef.current);
+    setCurrentStep(step);
+    setCurrentPhase(0);
   };
+
+  // Total duration for progress bar
+  const totalDuration = config.phases.reduce((sum, p) => sum + p.duration, 0);
+  const elapsedDuration = config.phases.slice(0, currentPhase).reduce((sum, p) => sum + p.duration, 0);
+  const progressPct = ((elapsedDuration + phaseConfig.duration) / totalDuration) * 100;
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>
@@ -226,9 +224,9 @@ export function DemoWalkthrough({
             </span>
           </div>
 
-          {/* Step dots + progress */}
+          {/* Step dots */}
           <div className="flex-1 flex items-center justify-center gap-1.5 mx-4">
-            {steps.map((_, i) => (
+            {stepConfigs.map((_, i) => (
               <button
                 key={i}
                 onClick={() => goToStep(i)}
@@ -244,7 +242,6 @@ export function DemoWalkthrough({
           </div>
 
           <div className="flex items-center gap-2 flex-shrink-0">
-            {/* Play/Pause */}
             <button
               onClick={() => setIsPlaying(!isPlaying)}
               className="text-gray-400 hover:text-gray-600 transition-colors p-1.5 rounded-md hover:bg-gray-100"
@@ -275,13 +272,13 @@ export function DemoWalkthrough({
                   transition={{ duration: 0.2 }}
                 >
                   <div className="text-xs font-semibold text-[#004aad] uppercase tracking-wider mb-2">
-                    Step {currentStep + 1} of {steps.length}
+                    Step {currentStep + 1} of {stepConfigs.length}
                   </div>
                   <h3 className="text-lg font-bold text-gray-900 mb-2">
-                    {steps[currentStep].title}
+                    {config.title}
                   </h3>
                   <p className="text-sm text-gray-600 leading-relaxed">
-                    {steps[currentStep].description}
+                    {config.description}
                   </p>
                 </motion.div>
               </AnimatePresence>
@@ -291,11 +288,11 @@ export function DemoWalkthrough({
             {isPlaying && (
               <div className="mt-4 h-1 bg-gray-200 rounded-full overflow-hidden">
                 <motion.div
-                  key={`timer-${currentStep}`}
+                  key={`timer-${currentStep}-${currentPhase}`}
                   className="h-full bg-[#004aad]/30 rounded-full"
-                  initial={{ width: "0%" }}
-                  animate={{ width: "100%" }}
-                  transition={{ duration: steps[currentStep].duration / 1000, ease: "linear" }}
+                  initial={{ width: `${(elapsedDuration / totalDuration) * 100}%` }}
+                  animate={{ width: `${progressPct}%` }}
+                  transition={{ duration: phaseConfig.duration / 1000, ease: "linear" }}
                 />
               </div>
             )}
@@ -309,7 +306,7 @@ export function DemoWalkthrough({
               >
                 <ChevronLeft className="w-4 h-4" /> Back
               </button>
-              {currentStep < steps.length - 1 ? (
+              {currentStep < stepConfigs.length - 1 ? (
                 <button
                   onClick={() => goToStep(currentStep + 1)}
                   className="flex-1 flex items-center justify-center gap-1 py-2 rounded-lg bg-[#004aad] text-white text-sm font-medium hover:bg-[#003580] transition-colors"
@@ -330,14 +327,12 @@ export function DemoWalkthrough({
 
           {/* Right: Mock UI Screen */}
           <div className="flex-1 bg-gray-100 p-3 md:p-5 overflow-y-auto min-h-0">
-            {/* Mobile message */}
             <div className="md:hidden text-center py-8 text-gray-500 text-sm">
               <p className="mb-2">For the best experience, view this demo on a larger screen.</p>
               <a href="/signup" className="text-[#004aad] font-medium underline">
                 Or get started free now &rarr;
               </a>
             </div>
-            {/* Desktop screen */}
             <div className="hidden md:block w-full mx-auto relative">
               <AnimatePresence mode="wait">
                 <motion.div
@@ -348,11 +343,11 @@ export function DemoWalkthrough({
                   transition={{ duration: 0.3 }}
                   className="bg-white rounded-xl shadow-xl border overflow-hidden relative"
                 >
-                  {steps[currentStep].screen}
-                  {/* Animated cursor overlay */}
+                  <StepScreen stepIndex={currentStep} phase={currentPhase} />
                   <AnimatedCursor
-                    path={steps[currentStep].cursorPath}
-                    stepKey={currentStep}
+                    x={phaseConfig.cursorX}
+                    y={phaseConfig.cursorY}
+                    clicking={clicking}
                   />
                 </motion.div>
               </AnimatePresence>

@@ -1,12 +1,12 @@
 export const products = [
-  { emoji: "\u{1F9C0}", name: "Brie de Meaux 8oz", sku: "CH-0412", qty: 48, zone: "COLD", expiry: "Mar 28", zoneColor: "blue" },
-  { emoji: "\u{1F36B}", name: "Callebaut 70% Dark 5kg", sku: "CC-2201", qty: 124, zone: "DRY", expiry: "Nov 2026", zoneColor: "amber" },
-  { emoji: "\u{1F969}", name: "Prosciutto di Parma", sku: "MT-0089", qty: 16, zone: "COLD", expiry: "Apr 2", zoneColor: "blue" },
-  { emoji: "\u{1FAD2}", name: "Castelvetrano Olives 1kg", sku: "OL-0331", qty: 72, zone: "DRY", expiry: "Dec 2026", zoneColor: "amber" },
-  { emoji: "\u{1F35D}", name: "Fresh Tagliatelle 500g", sku: "PA-0156", qty: 24, zone: "COLD", expiry: "Mar 30", zoneColor: "blue" },
-  { emoji: "\u2615", name: "La Colombe Draft Latte", sku: "BV-0892", qty: 96, zone: "COLD", expiry: "Jun 2026", zoneColor: "blue" },
-  { emoji: "\u{1F36F}", name: "Manuka Honey 500g", sku: "HN-0044", qty: 8, zone: "DRY", expiry: "Feb 2027", zoneColor: "amber" },
-  { emoji: "\u{1F9C8}", name: "Isigny Butter 250g", sku: "DA-0223", qty: 36, zone: "COLD", expiry: "Apr 15", zoneColor: "blue" },
+  { name: "Brie de Meaux 8oz", sku: "CH-0412", qty: 48, zone: "COLD", expiry: "Mar 28", zoneColor: "blue" },
+  { name: "Callebaut 70% Dark 5kg", sku: "CC-2201", qty: 124, zone: "DRY", expiry: "Nov 2026", zoneColor: "amber" },
+  { name: "Prosciutto di Parma", sku: "MT-0089", qty: 16, zone: "COLD", expiry: "Apr 2", zoneColor: "blue" },
+  { name: "Castelvetrano Olives 1kg", sku: "OL-0331", qty: 72, zone: "DRY", expiry: "Dec 2026", zoneColor: "amber" },
+  { name: "Fresh Tagliatelle 500g", sku: "PA-0156", qty: 24, zone: "COLD", expiry: "Mar 30", zoneColor: "blue" },
+  { name: "La Colombe Draft Latte", sku: "BV-0892", qty: 96, zone: "COLD", expiry: "Jun 2026", zoneColor: "blue" },
+  { name: "Manuka Honey 500g", sku: "HN-0044", qty: 8, zone: "DRY", expiry: "Feb 2027", zoneColor: "amber" },
+  { name: "Isigny Butter 250g", sku: "DA-0223", qty: 36, zone: "COLD", expiry: "Apr 15", zoneColor: "blue" },
 ];
 
 export const orders = [

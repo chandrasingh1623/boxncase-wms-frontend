@@ -36,9 +36,11 @@ export function WmsHero() {
               transition={{ duration: 0.6, delay: 0.1 }}
               className="mt-4 text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-[#004aad] leading-tight"
             >
-              Warehouse Management{" "}
-              <br className="hidden sm:block" />
-              for <FlipWords words={rotatingWords} />
+              Warehouse Management for
+              <br />
+              <span className="inline-block min-w-[280px] sm:min-w-[420px] lg:min-w-[520px]">
+                <FlipWords words={rotatingWords} />
+              </span>
             </motion.h1>
 
             {/* Subtitle */}
