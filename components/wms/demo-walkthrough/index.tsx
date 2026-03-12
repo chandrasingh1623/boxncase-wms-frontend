@@ -31,84 +31,92 @@ const stepConfigs: DemoStep[] = [
     title: "Your Warehouse at a Glance",
     description:
       "Open orders, inventory alerts, today\u2019s picks, and real-time stock levels \u2014 all in one view.",
+    // Dashboard: click stat card → click order row → view detail popover
     phases: [
-      { cursorX: "45%", cursorY: "15%", duration: 1800 },
-      { cursorX: "50%", cursorY: "42%", duration: 2000 },
-      { cursorX: "65%", cursorY: "55%", duration: 2500 },
+      { cursorX: "40%", cursorY: "18%", duration: 1800 },   // hover stat cards area
+      { cursorX: "35%", cursorY: "48%", duration: 2000 },   // click first order row (#BNC-4821)
+      { cursorX: "82%", cursorY: "78%", duration: 2500 },   // view detail popover bottom-right
     ],
   },
   {
     title: "Import Your Full Catalog",
     description:
       "Every product with full traceability \u2014 SKU, barcode, lot tracking, expiry, cold chain. Built for food.",
+    // Products: click search bar → type "Brie" → click filtered row → view detail
     phases: [
-      { cursorX: "45%", cursorY: "20%", duration: 1500 },
-      { cursorX: "45%", cursorY: "20%", duration: 1800 },
-      { cursorX: "50%", cursorY: "40%", duration: 1800 },
-      { cursorX: "50%", cursorY: "38%", duration: 2200 },
+      { cursorX: "50%", cursorY: "18%", duration: 1500 },   // click search bar
+      { cursorX: "42%", cursorY: "18%", duration: 2200 },   // typing in search bar
+      { cursorX: "40%", cursorY: "38%", duration: 1800 },   // click Brie row
+      { cursorX: "45%", cursorY: "38%", duration: 2200 },   // view detail panel
     ],
   },
   {
     title: "Know Exactly What\u2019s Where",
     description:
       "Every item tracked to the bin level. Color-coded zones for dry, cold, and frozen. Scan to look up any product.",
+    // Inventory: view zones → click bin B1-2 in cold zone → view movement history
     phases: [
-      { cursorX: "50%", cursorY: "30%", duration: 1800 },
-      { cursorX: "52%", cursorY: "38%", duration: 2000 },
-      { cursorX: "52%", cursorY: "75%", duration: 2500 },
+      { cursorX: "45%", cursorY: "25%", duration: 1800 },   // browse dry zone
+      { cursorX: "55%", cursorY: "32%", duration: 2000 },   // click bin B1-2 in cold zone
+      { cursorX: "50%", cursorY: "80%", duration: 2500 },   // scroll to movement history
     ],
   },
   {
     title: "Scan It In. Done.",
     description:
       "Scan barcodes to receive. Lot numbers, expiry dates, and bin locations assigned automatically.",
+    // Receiving: view → click scan input → scan item → item completes
     phases: [
-      { cursorX: "50%", cursorY: "18%", duration: 1500 },
-      { cursorX: "50%", cursorY: "18%", duration: 1800 },
-      { cursorX: "50%", cursorY: "60%", duration: 2000 },
-      { cursorX: "50%", cursorY: "60%", duration: 2000 },
+      { cursorX: "50%", cursorY: "22%", duration: 1500 },   // view receiving screen
+      { cursorX: "45%", cursorY: "22%", duration: 1800 },   // click scan input, type SKU
+      { cursorX: "40%", cursorY: "62%", duration: 2000 },   // click Parmigiano row area
+      { cursorX: "40%", cursorY: "62%", duration: 2000 },   // item completes
     ],
   },
   {
     title: "Smart Pick Routes",
     description:
       "Optimized pick lists group items by zone. Batch multiple orders into one pick run.",
+    // Picklists: view → check Callebaut → check Manuka → view progress
     phases: [
-      { cursorX: "38%", cursorY: "40%", duration: 1500 },
-      { cursorX: "38%", cursorY: "40%", duration: 1800 },
-      { cursorX: "38%", cursorY: "48%", duration: 1800 },
-      { cursorX: "45%", cursorY: "85%", duration: 2000 },
+      { cursorX: "27%", cursorY: "32%", duration: 1500 },   // view first DRY item checkbox
+      { cursorX: "27%", cursorY: "32%", duration: 1800 },   // click Callebaut checkbox
+      { cursorX: "27%", cursorY: "38%", duration: 1800 },   // click Manuka Honey checkbox
+      { cursorX: "50%", cursorY: "90%", duration: 2000 },   // view progress bar
     ],
   },
   {
     title: "Every Order, One View",
     description:
       "Orders from BoxNCase, Shopify, or manual entry. Priority flags, status tracking, automatic sync.",
+    // Orders: view → click Pending tab → click order row → click generate button
     phases: [
-      { cursorX: "35%", cursorY: "18%", duration: 1500 },
-      { cursorX: "35%", cursorY: "18%", duration: 1800 },
-      { cursorX: "50%", cursorY: "38%", duration: 1800 },
-      { cursorX: "60%", cursorY: "82%", duration: 2200 },
+      { cursorX: "40%", cursorY: "14%", duration: 1500 },   // view tabs area
+      { cursorX: "35%", cursorY: "14%", duration: 1800 },   // click Pending tab
+      { cursorX: "45%", cursorY: "42%", duration: 1800 },   // click #BNC-4821 row
+      { cursorX: "75%", cursorY: "88%", duration: 2200 },   // click Generate Pick List button
     ],
   },
   {
     title: "Data That Drives Decisions",
     description:
       "Fulfillment speed, accuracy, shrinkage, velocity. Know what moves and when to reorder.",
+    // Analytics: view → highlight KPI card → hover bar chart tooltip
     phases: [
-      { cursorX: "35%", cursorY: "18%", duration: 1800 },
-      { cursorX: "35%", cursorY: "18%", duration: 2000 },
-      { cursorX: "60%", cursorY: "48%", duration: 2500 },
+      { cursorX: "33%", cursorY: "20%", duration: 1800 },   // hover first KPI card
+      { cursorX: "33%", cursorY: "20%", duration: 2000 },   // click KPI card (highlights)
+      { cursorX: "62%", cursorY: "52%", duration: 2500 },   // hover tallest bar in chart
     ],
   },
   {
     title: "Ready to Transform Your Warehouse?",
     description:
       "Set up in under 5 minutes \u2014 import catalog, configure zones, start scanning.",
+    // GetStarted: view checklist → check last item → hover CTA
     phases: [
-      { cursorX: "50%", cursorY: "40%", duration: 2000 },
-      { cursorX: "50%", cursorY: "52%", duration: 2000 },
-      { cursorX: "50%", cursorY: "65%", duration: 2500 },
+      { cursorX: "42%", cursorY: "55%", duration: 2000 },   // view checklist
+      { cursorX: "42%", cursorY: "62%", duration: 2000 },   // click last checkbox
+      { cursorX: "50%", cursorY: "75%", duration: 2500 },   // hover CTA button
     ],
   },
 ];

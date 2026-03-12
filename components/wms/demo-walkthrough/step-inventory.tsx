@@ -114,7 +114,7 @@ const movementHistory = [
 
 export function StepInventory({ phase = 0 }: { phase?: number }) {
   return (
-    <div className="flex min-h-[500px] bg-gray-50 overflow-hidden">
+    <div className="flex max-h-[520px] min-h-[480px] bg-gray-50 overflow-hidden">
       <MockSidebar activeItem="Inventory" />
 
       <div className="flex-1 p-6 overflow-auto">

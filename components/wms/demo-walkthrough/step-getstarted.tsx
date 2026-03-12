@@ -27,7 +27,7 @@ function UncheckedIcon() {
 
 export function StepGetStarted({ phase = 0 }: { phase?: number }) {
   return (
-    <div className="flex items-center justify-center min-h-[500px] bg-gray-50 p-6">
+    <div className="flex items-center justify-center max-h-[520px] min-h-[480px] bg-gray-50 p-6">
       <div className="text-center max-w-md w-full">
         <div className="mb-6">
           <LargeCheckCircle />
@@ -71,7 +71,7 @@ export function StepGetStarted({ phase = 0 }: { phase?: number }) {
         </button>
 
         {/* Powered by */}
-        <div className="mt-6 flex items-center justify-center gap-2 text-xs text-gray-400">
+        <div className="mt-6 flex items-center justify-center gap-1 text-xs text-gray-400">
           <span>Powered by</span>
           <img src="/powered-by-icon.png" alt="Powered by" className="h-5 w-auto" />
         </div>

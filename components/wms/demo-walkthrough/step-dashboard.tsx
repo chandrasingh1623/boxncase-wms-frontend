@@ -42,7 +42,7 @@ const lowStockItems = [
 
 export function StepDashboard({ phase = 0 }: { phase?: number }) {
   return (
-    <div className="flex min-h-[500px] bg-gray-50 overflow-hidden relative">
+    <div className="flex max-h-[520px] min-h-[480px] bg-gray-50 overflow-hidden relative">
       <MockSidebar activeItem="Dashboard" />
 
       <div className="flex-1 p-6 overflow-auto">

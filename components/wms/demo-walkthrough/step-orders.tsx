@@ -21,7 +21,7 @@ export function StepOrders({ phase = 0 }: { phase?: number }) {
   const activeTab = phase >= 1 ? "Pending" : "All";
 
   return (
-    <div className="flex min-h-[500px] bg-gray-50 overflow-hidden">
+    <div className="flex max-h-[520px] min-h-[480px] bg-gray-50 overflow-hidden">
       <MockSidebar activeItem="Orders" />
       <div className="flex-1 overflow-auto">
         {/* Header */}

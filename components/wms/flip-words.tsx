@@ -57,7 +57,7 @@ export function FlipWords({
           filter: "blur(8px)",
         }}
         transition={{
-          duration: 0.4,
+          duration: 0.2,
           ease: "easeInOut",
         }}
         className={cn(

@@ -45,7 +45,7 @@ export function WmsCta() {
           </Button>
 
           {/* Powered by badge */}
-          <div className="flex items-center gap-2 justify-center mt-6">
+          <div className="flex items-center gap-1 justify-center mt-6">
             <span className="text-sm text-white/40">Powered by</span>
             <img
               src="/powered-by-icon.png"

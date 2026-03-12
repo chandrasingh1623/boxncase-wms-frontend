@@ -89,7 +89,7 @@ export function WmsHero() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.5, delay: 0.5 }}
-              className="flex items-center gap-2 justify-center mt-6"
+              className="flex items-center gap-1 justify-center mt-6"
             >
               <span className="text-sm text-gray-400">Powered by</span>
               <img

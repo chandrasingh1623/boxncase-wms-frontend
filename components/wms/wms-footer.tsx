@@ -36,7 +36,7 @@ export function WmsFooter() {
             <p className="text-white/50 text-sm leading-relaxed mb-4">
               Free warehouse management for specialty food brands.
             </p>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1">
               <span className="text-xs text-white/30">Powered by</span>
               <img
                 src="/powered-by-icon.png"

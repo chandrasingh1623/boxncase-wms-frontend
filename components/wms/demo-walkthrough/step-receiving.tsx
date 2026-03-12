@@ -54,7 +54,7 @@ export function StepReceiving({ phase = 0 }: { phase?: number }) {
   const progressPercent = Math.round((totalReceived / totalExpected) * 100);
 
   return (
-    <div className="flex min-h-[500px] bg-gray-50 overflow-hidden">
+    <div className="flex max-h-[520px] min-h-[480px] bg-gray-50 overflow-hidden">
       <MockSidebar activeItem="Receiving" />
 
       <div className="flex-1 p-6 overflow-auto">
